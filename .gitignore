@@ -6,6 +6,11 @@ __pycache__/
 # C extensions
 *.so
 
+.env
+.netlify/
+node_modules/
+.DS_Store
+
 # Distribution / packaging
 .Python
 build/

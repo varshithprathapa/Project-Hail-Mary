@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReplyForge — AI Email Reply Generator</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="title-block">
+      <h1>ReplyForge</h1>
+      <div class="tag">AI Email Reply Generator</div>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Connecting...</span>
+    </div>
+  </header>
+
+  <div class="panel">
+    <label class="field-label" for="emailInput">Paste the email you received</label>
+    <textarea id="emailInput" placeholder="Paste the incoming email here..."></textarea>
+
+    <div class="row">
+      <div class="col">
+        <label class="field-label" for="toneSelect">Tone</label>
+        <select id="toneSelect">
+          <option value="Professional">Professional</option>
+          <option value="Friendly">Friendly</option>
+          <option value="Formal">Formal</option>
+          <option value="Customer Support">Customer Support</option>
+          <option value="Sales-Oriented">Sales-Oriented</option>
+          <option value="Executive">Executive</option>
+          <option value="Polite">Polite</option>
+          <option value="Enthusiastic">Enthusiastic</option>
+        </select>
+      </div>
+      <div class="col">
+        <label class="field-label">Length</label>
+        <div class="length-toggle" id="lengthToggle">
+          <button data-len="Short">Short</button>
+          <button data-len="Medium" class="active">Medium</button>
+          <button data-len="Long">Long</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="generate-btn" id="generateBtn">Generate reply</button>
+
+    <div class="loading-state" id="loadingState">
+      <div class="spinner"></div>
+      <span>Writing your reply...</span>
+    </div>
+
+    <div class="error-box" id="errorBox"></div>
+  </div>
+
+  <div class="panel result-panel" id="resultPanel">
+    <div class="result-header">
+      <label class="field-label">Generated reply</label>
+      <button class="copy-btn" id="copyBtn">Copy</button>
+    </div>
+    <div class="result-box" id="resultBox"></div>
+  </div>
+
+  <div class="history-section">
+    <div class="history-head">
+      <h2>History</h2>
+      <div class="history-controls">
+        <input type="text" id="searchInput" placeholder="Search history..." />
+        <select id="filterTone">
+          <option value="">All tones</option>
+          <option value="Professional">Professional</option>
+          <option value="Friendly">Friendly</option>
+          <option value="Formal">Formal</option>
+          <option value="Customer Support">Customer Support</option>
+          <option value="Sales-Oriented">Sales-Oriented</option>
+          <option value="Executive">Executive</option>
+          <option value="Polite">Polite</option>
+          <option value="Enthusiastic">Enthusiastic</option>
+        </select>
+        <button class="export-btn" id="exportBtn">Export CSV</button>
+      </div>
+    </div>
+    <div id="historyList">
+      <div class="empty-state">No replies generated yet. Your history will appear here.</div>
+    </div>
+  </div>
+
+  <footer>ReplyForge — built with Firebase &amp; Groq</footer>
+
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
